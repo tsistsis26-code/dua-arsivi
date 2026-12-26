@@ -53,14 +53,6 @@
       font-size: 0.95rem;
       background: #fff;
     }
-    label.toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      cursor: pointer;
-    }
     main { padding: 24px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
     .card {
@@ -125,10 +117,6 @@
       <div class="category-bar" id="categoryBar"></div>
       <div class="controls">
         <input id="searchInput" type="search" placeholder="Başlık, dosya adı veya kategori ara..." />
-        <label class="toggle">
-          <input id="hideDupes" type="checkbox" />
-          <span>_2 / _3 kopyalarını gizle</span>
-        </label>
       </div>
     </div>
   </header>
@@ -157,109 +145,71 @@
       "Korunma/Şifa"
     ];
 
-    const ITEMS = [
-      { file: "70 Bin Defa Delail-i Hayrat’a Denk Salât_3.pdf", title: "70 Bin Defa Delail-i Hayrat’a Denk Salât", cat: "Salavat" },
-      { file: "700 Bin Defa Salavat Okumaya Denk Salavat_3.pdf", title: "700 Bin Defa Salavat Okumaya Denk Salavat", cat: "Salavat" },
-      { file: "Abdest Sonrası Şehâdet Duası – Cennetin Sekiz Kapısı_3.pdf", title: "Abdest Sonrası Şehâdet Duası – Cennetin Sekiz Kapısı", cat: "Günlük Dualar" },
-      { file: "Abese 20 – Sümmes Sebila Yesserahu Zikri_3.pdf", title: "Abese 20 – Sümmes Sebila Yesserahu Zikri", cat: "Kur'an Duaları" },
-      { file: "Allah Katında En Sevimli Dua – Ümmet-i Muhammed’e Rahmet_2.pdf", title: "Allah Katında En Sevimli Dua – Ümmet-i Muhammed’e Rahmet", cat: "Günlük Dualar" },
-      { file: "Allah'ım Ben Ben İken Sana Nasıl Sesleneyim – Dua_2.pdf", title: "Allah'ım Ben Ben İken Sana Nasıl Sesleneyim – Dua", cat: "Günlük Dualar" },
-      { file: "Allah'ım Bizi Senin Katında Kıymetli Kılacak Ömürle Nasiplendir_2.pdf", title: "Allah'ım Bizi Senin Katında Kıymetli Kılacak Ömürle Nasiplendir", cat: "Günlük Dualar" },
-      { file: "Allahım Efendimiz Muhammed'e Salât ve Selâm Et – Risale-i Nur Duası_2.pdf", title: "Allahım Efendimiz Muhammed'e Salât ve Selâm Et – Risale-i Nur Duası", cat: "Salavat" },
-      { file: "Allah'ın Asla Geri Çevirmediği Dua – Estağfirullahe'l-Azîm_2.pdf", title: "Allah'ın Asla Geri Çevirmediği Dua – Estağfirullahe'l-Azîm", cat: "Tövbe/İstiğfar" },
-      { file: "Allahümme İnni Ükaddimü İleyke – Ayetel Kürsi Ön Duası_2.pdf", title: "Allahümme İnni Ükaddimü İleyke – Ayetel Kürsi Ön Duası", cat: "Kur'an Duaları" },
-      { file: "Allahümmeğfirli Allahümmerhamnî Allahümme Âfinî Allahümmerzuknî_2.pdf", title: "Allahümmeğfirli Allahümmerhamnî Allahümme Âfinî Allahümmerzuknî", cat: "Tövbe/İstiğfar" },
-      { file: "Allâhümmeğfirli Verhamnî Vehdinî Ve Âfinî Verzuknî_2.pdf", title: "Allâhümmeğfirli Verhamnî Vehdinî Ve Âfinî Verzuknî", cat: "Tövbe/İstiğfar" },
-      { file: "Bir Kapının Önünde Bekliyorum – Hayırlı Kapı Duası_2.pdf", title: "Bir Kapının Önünde Bekliyorum – Hayırlı Kapı Duası", cat: "Günlük Dualar" },
-      { file: "Büyük İsm-i Azam Tövbe Duası_2.pdf", title: "Büyük İsm-i Azam Tövbe Duası", cat: "Tövbe/İstiğfar" },
-      { file: "Cebrâil’in Öğrettiği İsm-i Azam Duası_2.pdf", title: "Cebrâil’in Öğrettiği İsm-i Azam Duası", cat: "Peygamber Duaları" },
-      { file: "Cuma Geceleri Salavatı – Allahümme Salli ve Sellim_2.pdf", title: "Cuma Geceleri Salavatı – Allahümme Salli ve Sellim", cat: "Salavat" },
-      { file: "Cuma Gecesi 10 Kere Okunacak Salavât-ı Şerife.pdf", title: "Cuma Gecesi 10 Kere Okunacak Salavât-ı Şerife", cat: "Salavat" },
-      { file: "Cuma Gecesi Okunacak Salavat – Allahümme Salli ve Sellim ve Bârik.pdf", title: "Cuma Gecesi Okunacak Salavat – Allahümme Salli ve Sellim ve Bârik", cat: "Salavat" },
-      { file: "Cuma Günü 7 Kere Okunacak Salavat-ı Şerife_2.pdf", title: "Cuma Günü 7 Kere Okunacak Salavat-ı Şerife", cat: "Salavat" },
-      { file: "Delail-i Hayrat’ı Kırk Defa Okumaya Denk Salavat_2.pdf", title: "Delail-i Hayrat’ı Kırk Defa Okumaya Denk Salavat", cat: "Salavat" },
-      { file: "Denizler Mürekkep Olsa – Salevat_2.pdf", title: "Denizler Mürekkep Olsa – Salevat", cat: "Salavat" },
-      { file: "Dertlere Deva Salâvat-ı Fâtih_2.pdf", title: "Dertlere Deva Salâvat-ı Fâtih", cat: "Salavat" },
-      { file: "Elhamdülillahi Rabbil Alemin – 41 Münafikun Sûresi Duası_2.pdf", title: "Elhamdülillahi Rabbil Alemin – 41 Münafikun Sûresi Duası", cat: "Kur'an Duaları" },
-      { file: "Estagfirullahellezi – Üç Kere Okuyanın Günahı Bağışlanır_2.pdf", title: "Estagfirullahellezi – Üç Kere Okuyanın Günahı Bağışlanır", cat: "Tövbe/İstiğfar" },
-      { file: "Evlatlarımız İçin Dua – Hacı Veyiszâde Duası_2.pdf", title: "Evlatlarımız İçin Dua – Hacı Veyiszâde Duası", cat: "Günlük Dualar" },
-      { file: "Geçmiş ve Gelecek Günahların Bağışlanması İçin Zikir_2.pdf", title: "Geçmiş ve Gelecek Günahların Bağışlanması İçin Zikir", cat: "Zikir" },
-      { file: "Günün Duası_2.pdf", title: "Günün Duası", cat: "Günlük Dualar" },
-      { file: "Hicri Yeni Yıl Duası – Allahümme Salli ala Seyyidina Muhammed_2.pdf", title: "Hicri Yeni Yıl Duası – Allahümme Salli ala Seyyidina Muhammed", cat: "Günlük Dualar" },
-      { file: "Hz. Musa’nın Duası.pdf", title: "Hz. Musa’nın Duası", cat: "Peygamber Duaları" },
-      { file: "Hz. Âdem'in Tövbe Duası – Rabbenâ Zalemnâ Enfüsenâ.pdf", title: "Hz. Âdem'in Tövbe Duası – Rabbenâ Zalemnâ Enfüsenâ", cat: "Kur'an Duaları" },
-      { file: "Nûr-i Zâti Sığası – Salavat_2.pdf", title: "Nûr-i Zâti Sığası – Salavat", cat: "Salavat" },
-      { file: "Hz. Mûsâ'nın Duası – Kasas Sûresi 24. Âyet_2.pdf", title: "Hz. Mûsâ'nın Duası – Kasas Sûresi 24. Âyet", cat: "Kur'an Duaları" },
-      { file: "Hz. Yakub'a Cebrail'in Öğrettiği Dua – Yâ Men Lâ Yebleğu Kudratehû_2.pdf", title: "Hz. Yakub'a Cebrail'in Öğrettiği Dua – Yâ Men Lâ Yebleğu Kudratehû", cat: "Peygamber Duaları" },
-      { file: "Hz. Yûnus'un Duası – Lâ İlâhe İllâ Ente Sübhaneke_2.pdf", title: "Hz. Yûnus'un Duası – Lâ İlâhe İllâ Ente Sübhaneke", cat: "Kur'an Duaları" },
-      { file: "İftar Anında Okunan Dua – Yâ Azîm Yâ Azîm_2.pdf", title: "İftar Anında Okunan Dua – Yâ Azîm Yâ Azîm", cat: "Tövbe/İstiğfar" },
-      { file: "İftar Duası_2.pdf", title: "İftar Duası", cat: "Peygamber Duaları" },
-      { file: "İnnâ Lillâhi ve İnnâ İleyhi Râci'ûn – Musibet Duası_2.pdf", title: "İnnâ Lillâhi ve İnnâ İleyhi Râci'ûn – Musibet Duası", cat: "Korunma/Şifa" },
-      { file: "Meleklerin Sevabını Yazmaktan Takat Getiremediği Faziletli Zikir_2.pdf", title: "Meleklerin Sevabını Yazmaktan Takat Getiremediği Faziletli Zikir", cat: "Zikir" },
-      { file: "Meleklerin Sevabını Yazmaya Gücünün Yetmediği Tesbihat_2.pdf", title: "Meleklerin Sevabını Yazmaya Gücünün Yetmediği Tesbihat", cat: "Zikir" },
-      { file: "Nazar, Kıskançlık ve Kötü Niyetlilerden Korunma Duası_2.pdf", title: "Nazar, Kıskançlık ve Kötü Niyetlilerden Korunma Duası", cat: "Korunma/Şifa" },
-      { file: "Rabbi Yessir Velâ Tuassir – İşleri Kolaylaştırma Duası.pdf", title: "Rabbi Yessir Velâ Tuassir – İşleri Kolaylaştırma Duası", cat: "Kur'an Duaları" },
-      { file: "Rahmetinle Muamele Eyle – Duanın Sonu.pdf", title: "Rahmetinle Muamele Eyle – Duanın Sonu", cat: "Günlük Dualar" },
-      { file: "Rasûlullah’ın Günahların Affı İçin Yaptığı Dua_2.pdf", title: "Rasûlullah’ın Günahların Affı İçin Yaptığı Dua", cat: "Peygamber Duaları" },
-      { file: "Receb-i Şerîf Duası – Allâhümme Bârik Lenâ fî Recebe ve Şa'bân_2.pdf", title: "Receb-i Şerîf Duası – Allâhümme Bârik Lenâ fî Recebe ve Şa'bân", cat: "Günlük Dualar" },
-      { file: "Rükûdan Doğrulurken Okunacak Dua – Rabbenâ Lekel-Hamd_2.pdf", title: "Rükûdan Doğrulurken Okunacak Dua – Rabbenâ Lekel-Hamd", cat: "Peygamber Duaları" },
-      { file: "Sabah Akşam Okunacaklar – Dua ve Zikirler_2.pdf", title: "Sabah Akşam Okunacaklar – Dua ve Zikirler", cat: "Zikir" },
-      { file: "Sabah Akşam Üç Defa Okunacak Dua – Bismillâhi Hayril Esmâi_2.pdf", title: "Sabah Akşam Üç Defa Okunacak Dua – Bismillâhi Hayril Esmâi", cat: "Korunma/Şifa" },
-      { file: "Sabah Namazından Sonra On Defa Okunacak Zikir_2.pdf", title: "Sabah Namazından Sonra On Defa Okunacak Zikir", cat: "Zikir" },
-      { file: "Sabah Okuyanın Günahlarına Kefaret Olacak Zikir_2.pdf", title: "Sabah Okuyanın Günahlarına Kefaret Olacak Zikir", cat: "Zikir" },
-      { file: "Sabah-Akşam Rızâ Duası – Radiytü Billâhi Rabben_2.pdf", title: "Sabah-Akşam Rızâ Duası – Radiytü Billâhi Rabben", cat: "Zikir" },
-      { file: "Sadaka Yerine Geçen Salavat – Allahümmeğfirli Ümmete Muhammed_2.pdf", title: "Sadaka Yerine Geçen Salavat – Allahümmeğfirli Ümmete Muhammed", cat: "Salavat" },
-      { file: "Salavat-ı Kübrâ_2.pdf", title: "Salavat-ı Kübrâ", cat: "Salavat" },
-      { file: "Salâvat-ı Fâtih – Cehenneme Girmeyecek Olanın Salavatı.pdf", title: "Salâvat-ı Fâtih – Cehenneme Girmeyecek Olanın Salavatı", cat: "Salavat" },
-      { file: "Salavât-ı Fetih.pdf", title: "Salavât-ı Fetih", cat: "Salavat" },
-      { file: "Sevgili Peygamberimizin Günahların Affı İçin Duası_2.pdf", title: "Sevgili Peygamberimizin Günahların Affı İçin Duası", cat: "Tövbe/İstiğfar" },
-      { file: "Sıkıntı ve Felâket Anında Okunacak Dua – Lâ ilâhe illâllahül-Azîmül-Halîm_2.pdf", title: "Sıkıntı ve Felâket Anında Okunacak Dua – Lâ ilâhe illâllahül-Azîmül-Halîm", cat: "Korunma/Şifa" },
-      { file: "Sıkıntılı İşler İçin Dua_2.pdf", title: "Sıkıntılı İşler İçin Dua", cat: "Korunma/Şifa" },
-      { file: "Sübhane Zil Mülki Vel Melekût – Günahların Affı Duası_2.pdf", title: "Sübhane Zil Mülki Vel Melekût – Günahların Affı Duası", cat: "Tövbe/İstiğfar" },
-      { file: "Şifa İçin Necm Sûresi 58. Âyet – Leyse Lehâ min Dûnillâhi Kâşifeh_2.pdf", title: "Şifa İçin Necm Sûresi 58. Âyet – Leyse Lehâ min Dûnillâhi Kâşifeh", cat: "Kur'an Duaları" },
-      { file: "Taif Duası_2.pdf", title: "Taif Duası", cat: "Peygamber Duaları" },
-      { file: "Teheccüd Duamız_2.pdf", title: "Teheccüd Duamız", cat: "Günlük Dualar" },
-      { file: "Vitir Namazı Sonunda Okunan Dua – Gazabından Rızana Sığınırım_2.pdf", title: "Vitir Namazı Sonunda Okunan Dua – Gazabından Rızana Sığınırım", cat: "Peygamber Duaları" },
-      { file: "Vitirden Sonra Okunacak Tesbih – Subhane'l-Meliki'l-Kuddûs_2.pdf", title: "Vitirden Sonra Okunacak Tesbih – Subhane'l-Meliki'l-Kuddûs", cat: "Zikir" },
-      { file: "Yâ Azîm Yâ Azîm – Büyük Günahların Affı Duası_2.pdf", title: "Yâ Azîm Yâ Azîm – Büyük Günahların Affı Duası", cat: "Tövbe/İstiğfar" },
-      { file: "Ya İlâh’ımız – Mağfiret ve Rahmet Duası_3.pdf", title: "Ya İlâh’ımız – Mağfiret ve Rahmet Duası", cat: "Tövbe/İstiğfar" },
-      { file: "Ya Rabbi – Akıllı, Sağlıklı, İbadetli Bir Hayat Duası_3.pdf", title: "Ya Rabbi – Akıllı, Sağlıklı, İbadetli Bir Hayat Duası", cat: "Günlük Dualar" },
-      { file: "Ya Rabbi – Tevekkül ve Teslimiyet Duası_3.pdf", title: "Ya Rabbi – Tevekkül ve Teslimiyet Duası", cat: "Günlük Dualar" },
-      { file: "Ya-kadir-duasi-yeni-gune-uyanma-duasi_3.pdf", title: "Ya Kâdir Duası – Yeni Güne Uyanma Duası", cat: "Günlük Dualar" }
-    ];
+    const REPO_API = "https://api.github.com/repos/tsistsis26-code/dua-arsivi/contents/";
 
+    let records = [];
     let activeCat = "Tümü";
+
     const bar = document.getElementById("categoryBar");
     const cards = document.getElementById("cards");
     const searchInput = document.getElementById("searchInput");
-    const hideDupes = document.getElementById("hideDupes");
     const summary = document.getElementById("summary");
     const viewer = document.getElementById("viewer");
     const viewerTitle = document.getElementById("viewerTitle");
     const viewerFrame = document.getElementById("viewerFrame");
     const newTabLink = document.getElementById("newTabLink");
 
-    const isDupe = f => /_(2|3)\.pdf$/i.test(f);
-    const pdfHref = f => "./" + encodeURIComponent(f);
+    function guessCategory(name) {
+      const n = name.toLowerCase();
+      if (n.includes("salavat") || n.includes("salât") || n.includes("salat") || n.includes("sığası")) return "Salavat";
+      if (n.includes("tövbe") || n.includes("tevbe") || n.includes("istiğfar") || n.includes("mağfiret") || n.includes("günah") || n.includes("estağfir")) return "Tövbe/İstiğfar";
+      if (n.includes("zikir") || n.includes("tesbih") || n.includes("sabah akşam")) return "Zikir";
+      if (n.includes("hz.") || n.includes("rasûlullah") || n.includes("peygamber") || n.includes("cebrâil") || n.includes("taif")) return "Peygamber Duaları";
+      if (n.includes("sûresi") || n.includes("ayet") || n.includes("abese") || n.includes("necm") || n.includes("kasas") || n.includes("kürsi")) return "Kur'an Duaları";
+      if (n.includes("şifa") || n.includes("korunma") || n.includes("nazar") || n.includes("musibet") || n.includes("sıkıntı") || n.includes("felâket")) return "Korunma/Şifa";
+      return "Günlük Dualar";
+    }
 
-    function renderCategories(baseList) {
+    async function loadFromGitHub() {
+      summary.textContent = "GitHub deposundan PDF'ler yükleniyor...";
+      try {
+        const res = await fetch(REPO_API);
+        if (!res.ok) throw new Error("API hatası");
+        const data = await res.json();
+
+        records = data
+          .filter(item => item.type === "file" && item.name.toLowerCase().endsWith(".pdf"))
+          .map(item => ({
+            name: item.name,
+            title: item.name.replace(/\.pdf$/i, ""),
+            cat: guessCategory(item.name),
+            url: encodeURI("./" + item.name)
+          }))
+          .sort((a, b) => a.title.localeCompare(b.title, "tr"));
+
+        render();
+      } catch (err) {
+        summary.textContent = "Depo listesi alınamadı. PDF'lerin herkese açık depoda olduğunu kontrol edin.";
+      }
+    }
+
+    function renderCategories() {
       const counts = Object.fromEntries(CATEGORIES.map(c => [c, 0]));
-      baseList.forEach(i => counts[i.cat] = (counts[i.cat] || 0) + 1);
+      records.forEach(r => counts[r.cat] = (counts[r.cat] || 0) + 1);
       bar.innerHTML = "";
       ["Tümü", ...CATEGORIES].forEach(cat => {
         const b = document.createElement("button");
         b.className = "cat-btn" + (activeCat === cat ? " active" : "");
-        b.textContent = `${cat} (${cat === "Tümü" ? baseList.length : (counts[cat] || 0)})`;
+        b.textContent = `${cat} (${cat === "Tümü" ? records.length : (counts[cat] || 0)})`;
         b.onclick = () => { activeCat = cat; render(); };
         bar.appendChild(b);
       });
     }
 
     function openInViewer(item) {
-      const href = pdfHref(item.file);
       viewerTitle.textContent = item.title;
-      newTabLink.href = href;
-      viewerFrame.src = href;
+      newTabLink.href = item.url;
+      viewerFrame.src = item.url;
       viewer.showModal();
     }
 
@@ -269,29 +219,26 @@
     });
 
     function render() {
+      renderCategories();
       const q = searchInput.value.trim().toLowerCase();
-      const baseList = hideDupes.checked ? ITEMS.filter(i => !isDupe(i.file)) : ITEMS;
-      renderCategories(baseList);
-
-      const filtered = baseList.filter(i =>
-        (activeCat === "Tümü" || i.cat === activeCat) &&
-        (!q || [i.title, i.file, i.cat].some(v => v.toLowerCase().includes(q)))
+      const filtered = records.filter(r =>
+        (activeCat === "Tümü" || r.cat === activeCat) &&
+        (!q || [r.title, r.name, r.cat].some(v => v.toLowerCase().includes(q)))
       );
 
-      summary.textContent = `Gösterilen: ${filtered.length} / ${baseList.length} PDF`;
+      summary.textContent = `Gösterilen: ${filtered.length} / ${records.length} PDF`;
       cards.innerHTML = "";
 
       filtered.forEach(item => {
-        const href = pdfHref(item.file);
         const el = document.createElement("article");
         el.className = "card";
         el.innerHTML = `
           <span class="badge">${item.cat}</span>
           <h2>${item.title}</h2>
-          <div class="file">${item.file}</div>
+          <div class="file">${item.name}</div>
           <div class="actions">
             <button class="btn" type="button">Sayfada Aç</button>
-            <a class="btn secondary" href="${href}" target="_blank" rel="noopener">Yeni Sekme</a>
+            <a class="btn secondary" href="${item.url}" target="_blank" rel="noopener">Yeni Sekme</a>
           </div>
         `;
         el.querySelector("button").onclick = () => openInViewer(item);
@@ -300,8 +247,7 @@
     }
 
     searchInput.addEventListener("input", render);
-    hideDupes.addEventListener("change", render);
-    render();
+    loadFromGitHub();
   </script>
 </body>
 </html>
